@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-ColorScale - a tiny zero-dependency TUI that expands a single color into a
+color-scale - a tiny zero-dependency TUI that expands a single color into a
 graded scale and exports it as CSS :root variables, hex / rgb / hsl arrays.
 
 Two step modes are supported:
@@ -14,9 +14,9 @@ The input color always lands exactly on its detected grade, so extreme colors
 like #000000 or #ffffff are never lost from the output.
 
 Usage:
-    colorscale                 # interactive loop
-    colorscale "#3b82f6"       # one-shot with default export set
-    colorscale --list          # show available export formats
+    color-scale                 # interactive loop
+    color-scale "#3b82f6"       # one-shot with default export set
+    color-scale --list          # show available export formats
 """
 
 import argparse
@@ -25,7 +25,7 @@ import os
 import re
 import sys
 
-APP_NAME = "ColorScale"
+APP_NAME = "color-scale"
 APP_VERSION = "1.2.0"
 
 MODES = {
@@ -385,13 +385,15 @@ def render_swatches(scale):
 # Interactive loop
 # --------------------------------------------------------------------------
 
-BANNER = r"""
-  ___      _                         ___                      _
- / __|___ | |___ _ _ ___ _  _ ___   / __|__ _ ___ _ _ _  _ __| |_
- \__ / _ \| / -_) '_/ -_) || (_-|  | (__/ _` / -_) '_| || / _| ' \
- |___\___/|_\___|_| \___|\_, /__/   \___\__,_\___|_|  \_,_\__|_||_|
-                        |__/   v%s  - color scale generator
-""".strip("\n") % APP_VERSION
+BANNER = (
+    r"""
+┌┬──┐ ┌┬──┐ ┌┐    ┌┬──┐ ┌┬──┐ ┌┬──┐ ┌┬──┐ ┌┬──┐ ┌┐    ┌┬──┐
+├┤    ├┤  │ ├┤    ├┤  │ ├┼─┬┘ └┴─┬┐ ├┤    ├┼──┤ ├┤    ├┼─  
+└┴──┘ └┴──┘ └┴──┘ └┴──┘ └┘ └  └──┴┘ └┴──┘ └┘  ┘ └┴──┘ └┴──┘
+                         v%s  - color scale generator
+""".strip("\n")
+    % APP_VERSION
+)
 
 
 def print_splash():
@@ -489,7 +491,7 @@ def interactive(default_color=None, default_picks=None, var_name="brand", mode=N
 
 def main(argv=None):
     ap = argparse.ArgumentParser(
-        prog="colorscale",
+        prog="color-scale",
         description="Generate a graded color scale (bright 0 -> dark 900/950) "
                     "from a single color.",
     )

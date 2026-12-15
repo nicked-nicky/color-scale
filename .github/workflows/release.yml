@@ -24,18 +24,18 @@ jobs:
         id: version
         shell: bash
         run: |
-          version=$(python -c "import re; print(re.search(r'APP_VERSION = \"([^\"]+)\"', open('colorscale.py', encoding='utf-8').read()).group(1))")
+          version=$(python -c "import re; print(re.search(r'APP_VERSION = \"([^\"]+)\"', open('color-scale.py', encoding='utf-8').read()).group(1))")
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - name: Smoke test
         shell: bash
-        run: python colorscale.py "#3b82f6" -f hex
+        run: python color-scale.py "#3b82f6" -f hex
 
       - name: Build standalone executable
         shell: bash
         run: |
           python -m pip install --upgrade pip pyinstaller
-          pyinstaller --onefile --console --name colorscale --clean colorscale.py
+          pyinstaller --onefile --console --name color-scale --clean color-scale.py
 
       - name: Build installer wizard
         shell: pwsh
@@ -45,14 +45,14 @@ jobs:
             choco install innosetup -y --no-progress
             $iscc = Join-Path ${env:ProgramFiles(x86)} "Inno Setup 6\ISCC.exe"
           }
-          & $iscc "/DAppVersion=${{ steps.version.outputs.version }}" "installer\ColorScale.iss"
+          & $iscc "/DAppVersion=${{ steps.version.outputs.version }}" "installer\color-scale.iss"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Upload Windows installer
         uses: actions/upload-artifact@v4
         with:
           name: windows-installer
-          path: dist/installer/ColorScale-Setup-${{ steps.version.outputs.version }}.exe
+          path: dist/installer/color-scale-setup-${{ steps.version.outputs.version }}.exe
 
   linux:
     name: Linux binary and packages
@@ -68,35 +68,35 @@ jobs:
         id: version
         shell: bash
         run: |
-          version=$(python -c "import re; print(re.search(r'APP_VERSION = \"([^\"]+)\"', open('colorscale.py', encoding='utf-8').read()).group(1))")
+          version=$(python -c "import re; print(re.search(r'APP_VERSION = \"([^\"]+)\"', open('color-scale.py', encoding='utf-8').read()).group(1))")
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - name: Smoke test
-        run: python colorscale.py "#3b82f6" -f hex
+        run: python color-scale.py "#3b82f6" -f hex
 
       - name: Build standalone executable
         run: |
           python -m pip install --upgrade pip pyinstaller
-          pyinstaller --onefile --console --name colorscale --clean colorscale.py
+          pyinstaller --onefile --console --name color-scale --clean color-scale.py
 
       - name: Package tarball and .deb
         shell: bash
         run: |
           version="${{ steps.version.outputs.version }}"
-          pkg="ColorScale-${version}-linux-x86_64"
+          pkg="color-scale-${version}-linux-x86_64"
           mkdir -p "dist/${pkg}"
-          cp dist/colorscale "dist/${pkg}/colorscale"
-          cp colorscale.desktop README.md "dist/${pkg}/"
-          chmod +x "dist/${pkg}/colorscale"
+          cp dist/color-scale "dist/${pkg}/color-scale"
+          cp color-scale.desktop README.md "dist/${pkg}/"
+          chmod +x "dist/${pkg}/color-scale"
           tar -C dist -czf "dist/${pkg}.tar.gz" "${pkg}"
 
-          deb="dist/deb/colorscale_${version}_amd64"
+          deb="dist/deb/color-scale_${version}_amd64"
           mkdir -p "${deb}/DEBIAN" "${deb}/usr/bin" "${deb}/usr/share/applications"
-          cp dist/colorscale "${deb}/usr/bin/colorscale"
-          chmod +x "${deb}/usr/bin/colorscale"
-          cp colorscale.desktop "${deb}/usr/share/applications/colorscale.desktop"
+          cp dist/color-scale "${deb}/usr/bin/color-scale"
+          chmod +x "${deb}/usr/bin/color-scale"
+          cp color-scale.desktop "${deb}/usr/share/applications/color-scale.desktop"
           cat > "${deb}/DEBIAN/control" <<EOF
-          Package: colorscale
+          Package: color-scale
           Version: ${version}
           Section: utils
           Priority: optional
@@ -104,15 +104,15 @@ jobs:
           Maintainer: nicky <nicked.0.nicky@gmail.com>
           Description: Generate a graded color scale from a single color.
           EOF
-          dpkg-deb --build "${deb}" "dist/colorscale_${version}_amd64.deb"
+          dpkg-deb --build "${deb}" "dist/color-scale_${version}_amd64.deb"
 
       - name: Upload Linux packages
         uses: actions/upload-artifact@v4
         with:
           name: linux-packages
           path: |
-            dist/ColorScale-*-linux-x86_64.tar.gz
-            dist/colorscale_*_amd64.deb
+            dist/color-scale-*-linux-x86_64.tar.gz
+            dist/color-scale_*_amd64.deb
 
   release:
     name: Attach builds to release

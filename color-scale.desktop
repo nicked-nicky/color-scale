@@ -1,11 +1,11 @@
 [Desktop Entry]
 Type=Application
 Version=1.0
-Name=ColorScale
+Name=Color Scale
 GenericName=Color scale generator
 Comment=Generate a 10-step color scale (0-900) from one color
-Exec=sh -c 'colorscale'
-TryExec=colorscale
+Exec=color-scale
+TryExec=color-scale
 Terminal=true
 Categories=Development;Graphics;Utility;
 Icon=applications-graphics

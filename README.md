@@ -1,4 +1,4 @@
-# ColorScale 🎨
+# Color Scale 🎨
 
 A tiny, **zero-dependency** Python CLI/TUI that expands a single color into a
 graded scale and exports it in whatever format you need.
@@ -52,15 +52,15 @@ Detected grade: 400   (base #3b82f6)
 ## Interactive use
 
 ```bash
-python3 colorscale.py
+python3 color-scale.py
 ```
 
 Each round asks for a color, then the step mode (`Enter` = 10 shades 0-900,
 `2` = 20 shades 0-950), then which export formats you want.
 
 ```
- ___      _                         ___                      _
-/ __|___ | |___ _ _ ___ _  _ ___   / __|__ _ ___ _ _ _  _ __| |_   Press Ctrl+C to exit.
+  ___      _                         ___                      _
+ / __|___ | |___ _ _ ___ _  _ ___   / __|__ _ ___ _ _ _  _ __| |_   Press Ctrl+C to exit.
 ...
 ------------------------------------------------------------
 Enter a color code -> hsl(217, 91%, 60%)
@@ -74,12 +74,12 @@ Invalid colors are reported and simply re-prompted — the loop never crashes.
 ## One-shot / flags
 
 ```bash
-colorscale "#8b5cf6"                 # default: css + hex
-colorscale rgb\(139,92,246\) -f json -f hsl
-colorscale tomato -f all -n brand    # all formats, CSS var name = --brand-*
-colorscale "#3b82f6" -m 20          # fine-grained step-50 mode (0..950, 20 shades)
-colorscale --list                    # show formats & modes
-colorscale -h                        # help
+color-scale "#8b5cf6"                 # default: css + hex
+color-scale rgb\(139,92,246\) -f json -f hsl
+color-scale tomato -f all -n brand    # all formats, CSS var name = --brand-*
+color-scale "#3b82f6" -m 20           # fine-grained step-50 mode (0..950, 20 shades)
+color-scale --list                    # show formats & modes
+color-scale -h                        # help
 ```
 
 ## Install
@@ -89,27 +89,27 @@ Prebuilt packages are published on the
 
 ### Windows
 
-Download and run `ColorScale-Setup-<version>.exe`. The installer wizard
-installs a standalone `colorscale.exe` (no Python needed) into
-`%LOCALAPPDATA%\Programs\ColorScale`, with a Start Menu shortcut, an optional
-"Add to PATH" task, and an uninstaller.
+Download and run `color-scale-setup-<version>.exe`. The installer wizard
+installs a standalone `color-scale.exe` (no Python needed) into
+`%LOCALAPPDATA%\Programs\color-scale`, with a Start Menu shortcut, an optional
+"Add to PATH" task (so `color-scale` works in terminals), and an uninstaller.
 
 ### Linux
 
 Download either the `.deb` package:
 
 ```bash
-sudo apt install ./colorscale_<version>_amd64.deb
+sudo apt install ./color-scale_<version>_amd64.deb
 ```
 
 or the tarball:
 
 ```bash
-tar -xzf ColorScale-<version>-linux-x86_64.tar.gz
-install -Dm755 ColorScale-<version>-linux-x86_64/colorscale ~/.local/bin/colorscale
+tar -xzf color-scale-<version>-linux-x86_64.tar.gz
+install -Dm755 color-scale-<version>-linux-x86_64/color-scale ~/.local/bin/color-scale
 ```
 
-Both contain a standalone binary and the `colorscale.desktop` entry.
+Both contain a standalone binary and the `color-scale.desktop` entry.
 
 ## Releases / CI
 
@@ -120,15 +120,15 @@ to a GitHub Release when a `v*` tag is pushed.
 
 To publish a new version:
 
-1. Bump `APP_VERSION` in `colorscale.py`.
+1. Bump `APP_VERSION` in `color-scale.py`.
 2. Commit and tag: `git tag v1.2.0 && git push origin main --tags`.
 
 To build locally on Windows:
 
 ```bat
 python -m pip install pyinstaller
-pyinstaller --onefile --console --name colorscale --clean colorscale.py
-iscc /DAppVersion=1.2.0 installer\ColorScale.iss
+pyinstaller --onefile --console --name color-scale --clean color-scale.py
+iscc /DAppVersion=1.2.0 installer\color-scale.iss
 ```
 
 ## Requirements
@@ -138,10 +138,10 @@ Python ≥ 3.7, standard library only (`argparse`, `colorsys`, `re`). Nothing el
 ## Layout
 
 ```
-colorscale/
-├── colorscale.py                   # the whole app (single file)
-├── colorscale.desktop              # freedesktop entry (bundled in Linux packages)
+color-scale/
+├── color-scale.py                   # the whole app (single file)
+├── color-scale.desktop              # freedesktop entry (bundled in Linux packages)
 ├── installer/
-│   └── ColorScale.iss              # Windows installer wizard (Inno Setup)
-└── .github/workflows/release.yml   # CI/CD: build + attach assets to releases
+│   └── color-scale.iss              # Windows installer wizard (Inno Setup)
+└── .github/workflows/release.yml    # CI/CD: build + attach assets to releases
 ```

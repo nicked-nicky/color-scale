@@ -1,27 +1,28 @@
-; ColorScale Windows installer wizard (Inno Setup 6)
+; color-scale Windows installer wizard (Inno Setup 6)
 ; Built and attached to GitHub Releases by .github/workflows/release.yml
 
 #ifndef AppVersion
   #define AppVersion "1.2.0"
 #endif
 
-#define AppName "ColorScale"
-#define AppExeName "colorscale.exe"
+#define AppName "Color Scale"
+#define AppExeName "color-scale.exe"
+#define AppDirName "color-scale"
 
 [Setup]
-AppId={{8C4A4F6B-6E1E-4A79-9E4D-2C7B8F5A1D3C}
+AppId={{FF9AEB36-0DA2-40F1-9833-E733B950DD98}
 AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
 AppPublisher=nicked-nicky
 AppPublisherURL=https://github.com/nicked-nicky/color-scale
 AppSupportURL=https://github.com/nicked-nicky/color-scale/issues
-DefaultDirName={localappdata}\Programs\{#AppName}
+DefaultDirName={localappdata}\Programs\{#AppDirName}
 DefaultGroupName={#AppName}
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 OutputDir=..\dist\installer
-OutputBaseFilename=ColorScale-Setup-{#AppVersion}
+OutputBaseFilename=color-scale-setup-{#AppVersion}
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
@@ -35,10 +36,10 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
-Name: "addtopath"; Description: "Add ColorScale to my PATH (so 'colorscale' works in any terminal)"; GroupDescription: "Environment:"
+Name: "addtopath"; Description: "Add Color Scale to my PATH (so 'color-scale' works in any terminal)"; GroupDescription: "Environment:"
 
 [Files]
-Source: "..\dist\colorscale.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\dist\color-scale.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\README.md"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
